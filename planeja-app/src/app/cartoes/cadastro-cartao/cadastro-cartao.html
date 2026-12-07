@@ -11,18 +11,23 @@
     <div class="card">
         <h2>Novo Cartão</h2>
 
-        <form>
+        <form [formGroup]="form" (ngSubmit)="handleSubmit()" class="form">
             <div class="form-group">
                 <label for="name">Nome do Cartão: *</label>
-                <input type="text" id="nome" name="nome" placeholder="Ex: MeuCartão">
+                <input  formControlName="nome" 
+                        type="text"
+                        id="nome" 
+                        name="nome" 
+                        placeholder="Ex: MeuCartão">
 
                 <label for="bandeira">Bandeira: *</label>
-                <select>
-                    <option>Selecione...</option>
-                    <option>Visa</option>
-                    <option>MasterCard</option>
-                    <option>American Express</option>
-                    <option>Dinners</option>
+                <select formControlName="bandeira">
+                    <option value="">Selecione...</option>
+                    <option value="VISA">Visa</option>
+                    <option value="MASTERCARD">MasterCard</option>
+                    <option value="AMERICAN_EXPRESS">American Express</option>
+                    <option value="DINNERS">Dinners</option>
+                    <option value="ELO">Elo</option>
                 </select>
             </div>
 
