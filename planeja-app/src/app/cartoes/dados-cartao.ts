@@ -1,11 +1,11 @@
 export class DadosCartaoForm {
     nome!: string;
-    bandeira!: string;
+    bandeiraCartao!: string;
 }
 
 export class DetalhesCartao {
     id!: string;
     nome!: string;
-    bandeira!: string;
+    bandeiraCartao!: string;
     dataCadastro!: Date; 
 }
