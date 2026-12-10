@@ -4,6 +4,7 @@ import { CartaoService } from '../cartao-service';
 import { DadosCartaoForm, DetalhesCartao } from '../dados-cartao';
 import { ValidationErrorResponse } from '../../common/validation/validation-error-model';
 import { CommonModule } from '@angular/common';
+import { ToastrService } from 'ngx-toastr';
 
 interface CadastroCartaoForm {
   nome: FormControl<String>,
@@ -23,6 +24,7 @@ export class CadastroCartao {
   form!: FormGroup<CadastroCartaoForm>;
 
   service = inject(CartaoService);
+  toast = inject(ToastrService);
 
   ngOnInit(): void {
     this.form = new FormGroup<CadastroCartaoForm>({
@@ -34,6 +36,7 @@ export class CadastroCartao {
   isFormInvalid() : boolean {
     if(this.form.invalid) {
       this.form.markAllAsTouched();
+      this.toast.error('Erro de validação. Verifique os valores informados.');
       return true;
     }
     return false;
@@ -50,6 +53,7 @@ export class CadastroCartao {
     this.service.criar(dadosCartao).subscribe({
       next: (response: DetalhesCartao) => {
         console.log('Recebendo a response do servidor: ', response);
+        this.toast.success('Cartão cadstrado/atualizado com sucesso!');
       },
       error: (error) => this.onApiError(error)
     });
@@ -69,8 +73,12 @@ export class CadastroCartao {
   private onApiError(response: any) : void {
     if(response.status === 422) {
       this.aplicarErrosValidacao(response.error);
+      this.toast.error('Erro de validação. Verifique os valores informados.');
       return;
     } 
+
+    this.toast.error('Ocorreu um erro ao processar a requisição.');
+    console.error(response.error);
   }
 
 }
