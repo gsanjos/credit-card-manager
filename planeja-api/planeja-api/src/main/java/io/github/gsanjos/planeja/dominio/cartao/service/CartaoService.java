@@ -9,6 +9,8 @@ import io.github.gsanjos.planeja.dominio.cartao.mapper.CartaoMapper;
 import io.github.gsanjos.planeja.dominio.cartao.model.CartaoEntity;
 import io.github.gsanjos.planeja.dominio.cartao.repository.CartaoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -70,5 +72,12 @@ public class CartaoService {
         cartaoMapper.update(cardExists, form);
 
         cartaoRepository.save(cardExists);
+    }
+
+    // pageRequest requisição de página
+    public Page<CartaoDetalhes> listar(PageRequest pageRequest) {
+        return cartaoRepository
+                .findAll(pageRequest)
+                .map(cartaoMapper::toDetalhes);
     }
 }
