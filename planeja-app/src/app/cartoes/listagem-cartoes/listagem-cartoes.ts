@@ -19,7 +19,7 @@ export class ListagemCartoes implements OnInit {
   tamanhoPagina = 10;
 
   ngOnInit(): void {
-      this.listarCartoes();
+    this.listarCartoes();
   }
 
   listarCartoes() {
@@ -31,4 +31,36 @@ export class ListagemCartoes implements OnInit {
     this.listarCartoes();
   }
 
+  navegarProximo(listagem: PageResult<DetalhesCartao>) {
+    if(!listagem.last) {
+      this.navegar(listagem.number + 1);
+    }
+  }
+
+  navegarAnterior(listagem: PageResult<DetalhesCartao>) {
+    if(!listagem.first) {
+      this.navegar(listagem.number - 1);
+    }
+  }
+
+  paginas(totalPaginas: number) : number[] {
+    return Array.from({ length: totalPaginas }, (valor, index) => index);
+  }
+
+  registroInicial(listagem: PageResult<DetalhesCartao>) {
+    if(listagem.totalElements === 0) {
+      return 0;
+    }
+
+    return (listagem.number * listagem.size) + 1;
+  }
+
+  // Esse método calcula até qual número de registro a página atual está exibindo.
+  registroFinal(listagem: PageResult<DetalhesCartao>) {
+    if(listagem.totalElements === 0) {
+      return 0;
+    }
+
+    return Math.min( (listagem.number + 1) * listagem.size, listagem.totalElements );
+  }
 }
